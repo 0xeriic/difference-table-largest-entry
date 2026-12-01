@@ -1,0 +1,21 @@
+Only differences of positive order are included. All magnitudes are absolute.
+E = unique maximum at the apex; T = apex tied for maximum; B = apex beaten.
+D = subset of B in which the apex is at least as large as both penultimate entries.
+Exact checks: apex and slope identities for n=3..80; curvature norm for k=1..80.
+Two full-table constructions compared for each permutation at n=3..7.
+
+Exhaustive enumeration
+n permutations E T B D
+3 6 4 0 2 0
+4 24 14 4 6 2
+5 120 88 4 28 2
+6 720 528 58 134 10
+7 5040 3980 56 1004 26
+8 40320 32406 864 7050 366
+9 362880 301240 816 60824 1764
+
+Monte Carlo using Python random.Random(seed).sample on range(1,n+1)
+n samples seed E T B D
+20 5000 20261221 4432 0 568 1
+50 5000 20261251 4665 0 335 0
+100 5000 20261301 4769 0 231 0

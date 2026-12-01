@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\Delta}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title[The largest entry of a random difference table]{The largest entry of a random difference table}
+\author{Eric Andrei Pupaza Mateica}
+\address{Escuela de Ingenier\'ia y Arquitectura, Universidad de Zaragoza, Spain}
+\thanks{ORCID 0009-0002-7693-8196.}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In the forward difference table of a uniform random permutation, the largest absolute difference occurs at the unique cell of highest order with probability tending to one. The second largest occurs one row earlier. We identify the joint fluctuations of these two magnitudes. At depth of order $\sqrt n$ below the apex, the sign-adjusted rows have a common Gaussian profile with covariance $\exp(-(s-t)^2)$. Its nearest zero gives the limiting depth of the first row that loses strict sign alternation. For independent Gaussian input the probability that the apex loses is asymptotic to $\sqrt{2}/(\pi\sqrt n)$. The penultimate row accounts for this probability up to a positive remainder of exact order $n^{-3/2}$. We give exact finite permutation counts for comparison.
+\end{abstract}
+\maketitle
+
+\section{The location of the largest difference}
+For $x_0,\ldots,x_{n-1}$, the first differences are $x_{i+1}-x_i$. Iteration gives the signed forward differences
+\[
+ \dd_i^kx=\sum_{j=0}^k(-1)^{k-j}\bin{k}{j}x_{i+j},
+ \qquad 1\le k\le N=n-1,\quad 0\le i\le N-k .
+\]
+The row of order $N$ consists of one cell, the \emph{apex}. We compare the absolute values of all differences of positive order. The apex can lose even for the increasing permutation, whose first differences are one and whose higher differences vanish. How often does it win for a uniform permutation?
+
+Write $M_n$ and $R_n$ for the largest and second largest magnitudes, counting cells with multiplicity. We consider either a uniform permutation of $1,\ldots,n$ or independent identically distributed real inputs from a fixed law of positive finite variance. Put $b_k^2=\bin{2k}{k}$ and $a_n=v_n b_N$, where $v_n^2=n(n+1)/12$ for permutations and $v_n^2=\Var(x_0)$ for independent input. Define the signed quantity $U_n=(-1)^N\dd_0^N x$. Its standard deviation is $a_n$.
+
+\begin{theorem}\label{th:apex}
+In either model, with probability tending to one, the apex is the unique maximizer and the second largest magnitude is attained at a unique cell of order $N-1$. Furthermore,
+\[
+ \left(\frac{U_n}{a_n},\frac{\sqrt{2n-3}}{a_n}
+       (2R_n-|U_n|)\right)\ \Longrightarrow\ (Z,|W|),
+\]
+where $Z,W$ are independent standard normals. In particular $M_n/a_n$ converges in law to $|Z|$, and $R_n/M_n$ converges in probability to $1/2$ (set the ratio to zero when $M_n=0$).
+\end{theorem}
+
+The exact Gaussian comparison below measures how much information is lost by checking the apex against only its two immediate predecessors. Write $p_n$ for the probability that some cell strictly exceeds the apex in magnitude.
+
+\begin{theorem}\label{th:rare}
+For independent Gaussian inputs of common mean and common positive variance, there are constants $0<c<C<\infty$ such that, for all sufficiently large $n$,
+\[
+ c n^{-3/2}\ \le\ p_n-\frac{2}{\pi}\arctan\frac{1}{\sqrt{2n-3}}
+ \ \le\ C n^{-3/2}.
+\]
+The arctangent term is the exact probability that the penultimate row beats the apex. Consequently $p_n\sim\sqrt{2}/(\pi\sqrt n)$.
+\end{theorem}
+
+Earlier work of the author studies the number of zero entries in these tables \cite{zeros}. Here the observable is an extreme over all orders. Brualdi and Dahl \cite{BD} study extremal properties of a related permutation triangle whose entries are differences at a fixed lag. Iterated differences have binomial coefficients, which determine both the size of the maximum and the spatial scale in Section~\ref{sec:profile}. Repeated averaging and Gaussian smoothing are classical in discrete scale-space theory \cite{Lind}. The Gaussian process in our limit also occurs in the study of random Weyl polynomials \cite{Weyl}.
+
+In the time-series literature, Yule \cite{Yule} computed the variance amplification of successive differences and studied their tendency to alternate. The within-row binomial autocorrelation and its Gaussian approximation for independent observations were also derived explicitly by whuber \cite{whuber}. Section~\ref{sec:profile} uses this correlation to obtain convergence of the entire region near the apex and the distribution of its first loss of alternation.
+
+\section{Binomial averaging and linear statistics}\label{sec:weights}
+Measure depth $d=N-k$ from the apex. Remove alternating signs and put entries on the same scale within each comparison by setting
+\[
+ T_{d,i}=(-1)^{k+i}\dd_i^k x,\qquad F_{d,i}=2^d T_{d,i}/a_n.
+\]
+The coefficient of $x_j$ in $T_{d,i}$ is $(-1)^j\bin{k}{j-i}$, with out-of-range coefficients set to zero. A parent in $T$ is the sum of its two children. In $F$ this becomes arithmetic averaging. In particular, with $A=F_{0,0}=U_n/a_n$ and $H=(F_{1,1}-F_{1,0})/2$, we have $F_{1,0}=A-H$ and $F_{1,1}=A+H$.
+
+All coefficient vectors of positive orders have sum zero. For any two such vectors $u,w$ the covariance of their linear statistics is $v_n^2\langle u,w\rangle$. For permutations this follows because each coordinate has variance $(n^2-1)/12$ and any two distinct coordinates have covariance equal to minus this variance divided by $n-1$. For independent inputs it follows by expansion. Hence $\Var(T_{d,i})=v_n^2 b_k^2$. Vandermonde's identity gives the within-row correlation after sign adjustment,
+\begin{equation}\label{eq:corr}
+ r_k(h)=\bin{2k}{k+h}\Big/\bin{2k}{k}.
+\end{equation}
+This follows by taking the scalar product of two translates of the same binomial vector after removing the common factor $(-1)^j$ in each coordinate.
+
+\begin{lemma}\label{lem:clt}
+In both models $(A,H/s_n)\Rightarrow(Z,W)$, where $s_n=(2n-3)^{-1/2}$. Their covariance matrix is the identity for every $n\ge3$.
+\end{lemma}
+\begin{proof}
+The two penultimate cells have the same variance and correlation $(N-1)/N$ by \eqref{eq:corr}. Their sum and difference are orthogonal, and their variance ratio gives $\Var H=(2N-1)^{-1}$ and $\Var A=1$.
+
+For clarity, a unit Euclidean norm vector of weights with largest absolute coefficient tending to zero satisfies the scalar central limit theorem against independent centered, variance-one inputs of fixed law. Indeed the Lindeberg sum is bounded by the second moment in the tail beyond $\varepsilon/\|w\|_\infty$. The same argument applies to fixed linear combinations, including combinations of limiting variance zero by the second-moment bound.
+
+Here the absolute apex coefficients before normalization are $\bin Nj$. Their largest coefficient is $O(2^N/\sqrt N)$ and $b_N\asymp 2^N N^{-1/4}$ by Stirling's formula. For $H$ the coefficients, up to alternating signs and a common factor, are consecutive differences of the binomials of order $k=N-1$, with zero endpoints outside the support. Their $\ell^1$ norm is twice the largest binomial by unimodality, and their $\ell^2$ norm is $b_N s_n$ by the variance calculation. Their maximum absolute value is $O(2^k/k)$: each coefficient of $(1-z)(1+z)^k$ is bounded by the circle average of $2^{k+1}|\sin(t/2)|\,|\cos(t/2)|^k$, which is $O(2^k/(k+1))$ by integration. Thus both unit vectors have $\ell^\infty$ norm $O(n^{-1/4})$ and $\ell^1$ norm $O(n^{1/4})$. Cram\'er--Wold proves the independent-input assertion.
+
+For permutations, couple the inputs to the ranks of independent uniforms $V_0,\ldots,V_N$ on $[0,1]$. If $D_n$ is their empirical distribution function, the rank of $V_j$ divided by $n$ is $D_n(V_j)$. The Dvoretzky--Kiefer--Wolfowitz inequality \cite{Massart} gives $\sup_u|D_n(u)-u|=O_{\Prob}(n^{-1/2})$. For each of the above unit weight vectors the difference of the two weighted sums, on the divided-by-$n$ scale, is $O_{\Prob}(n^{-1/4})$. Both weight sums are zero and $v_n/n\to1/\sqrt{12}$, the standard deviation of a uniform. This proves the claimed joint convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:apex}]
+For each fixed $d$, all $F_{d,i}-A$ tend to zero in $L^2$. Indeed $2^d b_{N-d}/b_N\to1$, and \eqref{eq:corr} gives an $O_d(n^{-1/2})$ bound on the $L^2$ norm of each adjacent increment of $F_{d,i}$. Iterating the averaging rule expresses $A$ as a convex combination of that row. Thus its entries in apex units have magnitudes $2^{-d}|A|+o_{\Prob}(1)$ for fixed $d$. For distant rows $b_{k-1}^2/b_k^2=k/(4k-2)\le1/3$ when $k\ge2$. Chebyshev and a union bound give
+\begin{equation}\label{eq:tail}
+ \Prob\left(\max_{\substack{d\ge D,\,N-d\ge1\\0\le i\le d}}
+      |T_{d,i}|>\varepsilon a_n\right)
+ \le \varepsilon^{-2}\sum_{d\ge D}(d+1)3^{-d}.
+\end{equation}
+To compare the rows, restrict first to $|A|>8\varepsilon$. Choose $D$ so that the right side is arbitrarily small. In the fixed rows $d<D$ the gaps between depths zero, one and depths at least two are then bounded away from zero with probability tending to one on this event. Rows $d\ge D$ are controlled by \eqref{eq:tail}. Finally let $\varepsilon$ decrease to zero, using Lemma~\ref{lem:clt}. The two penultimate magnitudes tie only if $AH=0$, whose probability tends to zero by the same lemma. Their larger magnitude equals $a_n(|A|+|H|)/2$ exactly. Substitution gives both limits.
+\end{proof}
+
+\section{The probability of losing for Gaussian input}\label{sec:gauss}
+For this section the entries are independent standard normals, by invariance of positive differences under a common translation and scaling. The variables $A$ and $V=H/s_n$ are independent standard normals. A penultimate cell beats the apex exactly when $|H|>|A|$. The angle of $(A,V)$ is uniform, giving the arctangent in Theorem~\ref{th:rare}. All comparisons with the apex have tie probability zero since the two coefficient vectors have different supports.
+
+\begin{lemma}\label{lem:affine}
+For $2\le d\le N/2$ and $0\le i\le d$, write
+\[
+ F_{d,i}=A+(2i-d)H+E_{d,i}.
+\]
+The centered Gaussian remainder satisfies $\|E_{d,i}\|_2\le C d^{5/2}/n$, uniformly in $i,d,n$.
+\end{lemma}
+\begin{proof}
+For a fixed row $y_i=F_{d,i}$ let $J=\max_{j}|y_{j+2}-2y_{j+1}+y_j|$. Every increment differs from $b=y_1-y_0$ by at most $dJ$, and $|y_j-y_0-jb|\le d^2J$. Averaging this last affine approximation up to the apex puts $A$ within $d^2J$ of $y_0+db/2$. Furthermore $2H$ is a binomially weighted average of increments of $y$, with weights of order $d-1$. Hence $|2H-b|\le dJ$ and $|E_{d,i}|\le3d^2J$.
+
+With $k=N-d$, the variance of a second increment divided by $\Var F_{d,0}$ is
+\[
+ 6-8r_k(1)+2r_k(2)=\frac{12}{(k+1)(k+2)}.
+\]
+The quantity $\Var F_{d,0}=4^d b_k^2/b_N^2$ is bounded for $k\ge N/2$ by the uniform Stirling bounds for central binomials. Bounding the squared maximum by a sum of squares now yields $\|J\|_2\le C\sqrt d/n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rare}]
+Suppose the penultimate row fails to beat the apex, so $|H|\le |A|$. A cell at depth $2\le d\le N/2$ beats it only if $|E_{d,i}|\ge h_d|A|$, where $h_d=2^d-d-1>0$. Put $v=\|E_{d,i}\|_2$. By Gaussian projection we may write
+\[
+ E_{d,i}=\alpha A+\beta V+\tau Z_0,\qquad
+ |\alpha|,|\beta|,|\tau|\le v,
+\]
+with $Z_0$ a standard normal independent of $(A,V)$ (an auxiliary normal can be used if $\tau=0$). Lemma~\ref{lem:affine} gives $v/h_d\le C/n$ since $\sup_{d\ge2}d^{5/2}/h_d<\infty$. Thus $v(1+s_n^{-1})\le h_d/2$ for all sufficiently large $n$. On the specified event we must have
+\[
+ |A|\le 2v|Z_0|/h_d,\qquad |V|\le 2v|Z_0|/(s_n h_d).
+\]
+Condition on $Z_0$ and use the bounded joint density of $(A,V)$. The probability is at most $C v^2/(s_n h_d^2)$. Summing this bound costs at most
+\[
+ C n^{-3/2}\sum_{d\ge2}\frac{(d+1)d^5}{(2^d-d-1)^2}=O(n^{-3/2}).
+\]
+For $d>N/2$ discard $|A|\le 3^{-N/8}$ at probability cost $O(3^{-N/8})$. Applying \eqref{eq:tail} with this threshold bounds the probability of any distant competitor by $O(n3^{-N/4})$. This proves the required upper bound.
+
+For the lower bound the middle cell at depth two suffices. Define $Q=(F_{2,0}-2F_{2,1}+F_{2,2})/4$. Averaging gives $F_{2,1}=A-Q$. Directly from \eqref{eq:corr},
+\[
+ \Cov(A,Q)=-\frac1{2N-1},\qquad \Cov(H,Q)=0,\qquad
+ \Var(Q)=\frac{3}{(2N-1)(2N-3)}.
+\]
+Indeed the weights on the three depth-two cells defining $A,H,Q$ are respectively $(1,2,1)/4$, $(-1,0,1)/4$, $(1,-2,1)/4$, and each cell has variance $16b_{N-2}^2/b_N^2$. Hence the conditional variance of $nQ$ given $(A,H)$ tends to $1/2$, and the conditional mean is $-nA/(2N-1)$. Consider
+\[
+ \frac{1}{20n}\le A\le\frac{1}{10n},\qquad
+ |H|\le\frac{1}{30n},\qquad Q>\frac{1}{n}.
+\]
+The first two conditions have joint probability bounded below by $c n^{-3/2}$ by independence and the normal densities. Given them, the third has probability bounded below by a positive constant for large $n$. On their intersection $|H|<A$ and $|A-Q|/4>A$. This proves the lower bound.
+\end{proof}
+
+\section{A Gaussian profile and the loss of alternation}\label{sec:profile}
+The first few rows from the apex differ mainly by factors of two. At larger depth, differences of comparable order within the same row become visible. Normalize each cell by its own standard deviation and give it a spatial coordinate relative to the center of the input:
+\[
+ Y_{d,i}=\frac{T_{d,i}}{v_n b_{N-d}},\qquad
+ u_{d,i}=\frac{i-d/2}{\sqrt n}.
+\]
+Fix $t>0$, set $D=\lfloor t\sqrt n\rfloor$, and let $B_n$ be the linear interpolation of $(u_{D,i},Y_{D,i})_{i=0}^D$ on $I_t=[-t/2,t/2]$, extended constantly across the two short end intervals. In all asymptotic statements $n$ is large enough that $D<N$.
+
+\begin{theorem}\label{th:field}
+For either input model, $B_n$ converges in law in $C(I_t)$ with the uniform norm to the restriction of the centered stationary Gaussian process $G$ of covariance
+\[
+ \E G(s)G(u)=e^{-(s-u)^2}.
+\]
+Moreover all the rows closer to the apex have the same limiting profile in the sense that
+\[
+ \max_{0\le d\le D}\max_{0\le i\le d}|Y_{d,i}-B_n(u_{d,i})|
+       \ \longrightarrow\ 0 \quad\text{in probability}.
+\]
+\end{theorem}
+\begin{proof}
+For $k=N-D$ and $0\le h=O(\sqrt n)$,
+\[
+ r_k(h)=\prod_{\ell=1}^h\frac{k-\ell+1}{k+\ell},\qquad
+ \log r_k(h)=-h^2/k+O((h+1)^3/k^2).
+\]
+The expansion follows by summing the first-order Taylor expansions of the two logarithms. Thus correlations at separation $h/\sqrt n\to z$ tend to $e^{-z^2}$. Any fixed linear combination of binomial vectors of this row, normalized separately in Euclidean norm, has largest coefficient $O(n^{-1/4})$ and $\ell^1$ norm $O(n^{1/4})$. The triangular-array argument and rank coupling from Lemma~\ref{lem:clt} give convergence of all finite-dimensional distributions (zero limiting variance again follows directly by covariance). Interpolation has the same finite-dimensional limits by the next bound.
+
+An adjacent increment has second moment $2(1-r_k(1))=2/(k+1)$. The interpolant has piecewise constant derivative of $L^2(\Prob)$ norm at most $\sqrt{2n/(k+1)}$, also on the constant extensions. Integrating between any two points gives $\E|B_n(u)-B_n(s)|^2\le C_t|u-s|^2$. The Kolmogorov tightness criterion and the bounded single-point second moments prove tightness in $C(I_t)$.
+
+For the second assertion put $h=D-d$. Let $J_h$ be binomial with parameters $h,1/2$, independent of the table, and write $\E_J$ for expectation in this variable. Binomial averaging gives exactly
+\[
+ Y_{d,i}=\frac{2^h b_k}{b_{k+h}}\,
+ \E_J B_n\bigl(u_{d,i}+(J_h-h/2)/\sqrt n\bigr).
+\]
+The prefactor tends to one uniformly for $h\le D$, by Stirling's formula and $h/k=O(n^{-1/2})$. The evaluation points are grid points of the base row. For any fixed $\delta>0$ the difference between the average and $B_n(u_{d,i})$ is bounded by the modulus of continuity of $B_n$ at $\delta$ plus $2\|B_n\|_\infty D/(4n\delta^2)$, by Chebyshev. Tightness controls the supremum norm and the modulus uniformly in probability. Let $n\to\infty$ and then $\delta\downarrow0$.
+\end{proof}
+
+Call a row strictly alternating if all entries are nonzero and consecutive entries have opposite signs. A single cell is strictly alternating when it is nonzero. Let $L_n$ be the least depth at which strict alternation fails, with $L_n=N$ if every positive-order row alternates. Write $\mathcal Z(G)=\{s:G(s)=0\}$.
+
+\begin{corollary}\label{cor:persist}
+For permutations and for the independent-input model,
+\[
+ \frac{L_n}{\sqrt n}\ \Longrightarrow\ 2\,\operatorname{dist}(0,\mathcal Z(G)).
+\]
+Equivalently, at each fixed $t>0$ the limiting probability of strict alternation throughout the rows of depths $0$ to $\lfloor t\sqrt n\rfloor$ equals the probability that $G$ has constant strict sign on $[-t/2,t/2]$.
+\end{corollary}
+\begin{proof}
+Strict alternation is constant strict sign after sign adjustment. Each parent is a sum of children, so constant strict sign in a row implies the same in all rows toward the apex. At depth $D$ it is equivalent to constant strict sign of the whole linear interpolant. The boundary of this event in $C(I_t)$ consists only of functions of one weak sign that attain zero. Its Gaussian probability is zero, as follows.
+
+A version of the process is
+\[
+ G(u)=e^{-u^2}\sum_{j\ge0}\xi_j\,\frac{(\sqrt2 u)^j}{\sqrt{j!}},
+\]
+where the $\xi_j$ are independent standard normals. The series and all its derivatives converge uniformly on compact sets almost surely (sum their expected absolute suprema), and summation of its covariance gives the stated kernel. Endpoint values are almost surely nonzero. On $\sup_{I_t}|G''|\le K$, an interior multiple zero would force $|G|\le K\delta^2$ at some point of a mesh of width $\delta$, by Taylor's theorem. The standard normal density bound and a union bound give probability $O_t(K\delta)$ for this event. Let $\delta\downarrow0$ and $K\uparrow\infty$. Almost surely every interior zero changes sign. Theorem~\ref{th:field} now yields convergence of the survival probabilities.
+
+For completeness the limiting distance is finite almost surely. For integers $j$, the indicators of $G(j)>0$ have mean $1/2$ and covariances tending to zero with separation, since the bivariate normal law of $(G(0),G(j))$ tends to a product law. Their first $m$ terms therefore have an average tending to $1/2$ in $L^2$, which rules out either constant sign on the whole positive half-line. Continuity gives a zero there. At a fixed positive distance an atom would require a zero at one of two deterministic endpoints. At zero, $G(0)\ne0$ almost surely. This proves weak convergence.
+\end{proof}
+
+\section{Finite permutations and an open rate question}\label{sec:data}
+Table~\ref{tab:perm} separates strict maxima from ties. Its last column counts permutations for which the penultimate comparison misses a strict defeat: both penultimate magnitudes are at most the apex magnitude, but a deeper row exceeds it. Thus the last column is a subset of the preceding column. All comparisons use unbounded integers.
+
+\begin{table}[ht]
+\centering
+\caption{Exhaustive counts for a uniform permutation of $1,\ldots,n$.}\label{tab:perm}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Strict apex maximum & Apex tied & Apex beaten & Missed defeat\\
+\midrule
+3 & 4 & 0 & 2 & 0\\
+4 & 14 & 4 & 6 & 2\\
+5 & 88 & 4 & 28 & 2\\
+6 & 528 & 58 & 134 & 10\\
+7 & 3980 & 56 & 1004 & 26\\
+8 & 32406 & 864 & 7050 & 366\\
+9 & 301240 & 816 & 60824 & 1764\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying standard-library Python program \texttt{verificar.py} constructs successive rows by subtraction. For each permutation through size seven it checks every cell against its alternating binomial sum. It also checks the coefficient identities in Lemmas~\ref{lem:clt} and~\ref{lem:affine}. In reproducible samples of 5000 permutations at each of $n=20,50,100$, the numbers of strict apex maxima were respectively 4432, 4665 and 4769. Seeds and counts for every category are in \texttt{resultados.txt}.
+
+For permutations, does $\sqrt n\,\Prob(M_n>|U_n|)$ tend to $\sqrt2/\pi$? The joint central limit theorem describes fluctuations on a fixed scale. A penultimate win probes a shrinking region around $A=0$, where lattice effects and ties can matter. A local estimate in this region would be needed to transfer the Gaussian rate.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with the mathematical derivations, numerical verification and preparation of this draft.
+
+\begin{thebibliography}{9}
+\bibitem{BD} R.~A. Brualdi and G. Dahl, Permutation matrices, their discrete derivatives and extremal properties, \emph{Vietnam J. Math.} \textbf{48} (2020), 719--740. \href{https://doi.org/10.1007/s10013-020-00392-5}{doi:10.1007/s10013-020-00392-5}.
+\bibitem{Weyl} V.~H. Can and V.-H. Pham, Persistence probability of random Weyl polynomial, \href{https://arxiv.org/abs/1710.01090}{arXiv:1710.01090} (2017).
+\bibitem{Lind} T. Lindeberg, Scale-space for discrete signals, \emph{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{12} (1990), 234--254. \href{https://people.kth.se/~tony/papers/cvap66.pdf}{Author's report}.
+\bibitem{Massart} P. Massart, The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality, \emph{Ann. Probab.} \textbf{18} (1990), 1269--1283. \href{https://doi.org/10.1214/aop/1176990746}{doi:10.1214/aop/1176990746}.
+\bibitem{zeros} E.~A. Pupaza Mateica, Zeros in the difference table of a random permutation: a Poisson limit theorem, preprint (2026). \href{https://doi.org/10.5281/zenodo.24572571}{doi:10.5281/zenodo.24572571}.
+\bibitem{whuber} whuber, Answer on the autocorrelation of high-order differences of independent random numbers, \href{https://stats.stackexchange.com/q/250728}{Cross Validated} (2016).
+\bibitem{Yule} G.~U. Yule, On the time-correlation problem, with especial reference to the variate-difference correlation method, \emph{J. Roy. Statist. Soc.} \textbf{84} (1921), 497--526. \href{https://doi.org/10.1111/j.2397-2335.1921.tb00740.x}{doi:10.1111/j.2397-2335.1921.tb00740.x}.
+\end{thebibliography}
+\end{document}
